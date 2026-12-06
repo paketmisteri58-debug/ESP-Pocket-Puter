@@ -26,7 +26,7 @@ void Headless_Setup()
     MDNS.begin("pocketputer");
 
     server.on("/", HTTP_GET, [](AsyncWebServerRequest *request) {
-        request->send_P(200, "text/html", R"rawliteral(
+        request->send(200, "text/html", R"rawliteral(
 <!DOCTYPE html>
 <html>
 <head>
