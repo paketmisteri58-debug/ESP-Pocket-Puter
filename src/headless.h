@@ -171,7 +171,7 @@ function release(id){ fetch(`/btn?id=${id}&state=0`); }
     });
 
     server.on("/buffer", HTTP_GET, [](AsyncWebServerRequest *request) {
-        AsyncWebServerResponse *response = request->beginResponse_P(
+        AsyncWebServerResponse *response = request->beginResponse(
             200, "application/octet-stream", display_copy, sizeof(display_copy));
         request->send(response);
     });
