@@ -9,14 +9,14 @@
 #include <IRsend.h>
 #include "freertos/semphr.h"
 
-#define BUTTON_LEFT 1
-#define BUTTON_CENTER 2
-#define BUTTON_RIGHT 3
-#define BUZZER_PIN 0
-#define IR_TX 21
+#define BUTTON_LEFT 13
+#define BUTTON_CENTER 12
+#define BUTTON_RIGHT 14
+#define BUZZER_PIN 27
+#define IR_TX 4
 
-#define CC1101_CS    10
-#define CC1101_GDO0  7
+#define CC1101_CS    5
+#define CC1101_GDO0  26
 
 struct VirtualButtons {
     bool left;
