@@ -20,9 +20,12 @@ void RF_Jammer()
     while (!ReadButton(BUTTON_CENTER))
     {
         uint16_t r = random(200, 1000);
-        GPIO.out_w1ts.val = (1 << CC1101_GDO0);
+        GPIO.out_w1ts = (1 << CC1101_GDO0);
         ets_delay_us(r);
-        GPIO.out_w1tc.val = (1 << CC1101_GDO0);
+        GPIO.out_w1tc = (1 << CC1101_GDO0);
+
+        
+        
         ets_delay_us(r);
     }
     noTone(CC1101_GDO0);
