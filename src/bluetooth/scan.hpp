@@ -3,19 +3,15 @@
 #include "utils.hpp"
 #include "../display_utils.h"
 #include "../menu.hpp"
-#include <BLEDevice.h>
-#include <BLEUtils.h>
-#include <BLEScan.h>
-#include <BLEAdvertisedDevice.h>
 
 static std::vector<String> g_found;
 static BLEScan* pBLEScan;
 
 class MyAdvertisedDeviceCallbacks: public BLEAdvertisedDeviceCallbacks {
-    void onResult(BLEAdvertisedDevice advertisedDevice) {
-        String addr = advertisedDevice.getAddress().toString().c_str();
-        String name = advertisedDevice.getName().c_str();
-        int rssi = advertisedDevice.getRSSI();
+    void onResult(BLEAdvertisedDevice* advertisedDevice) {
+            String addr = advertisedDevice->getAddress().toString().c_str();
+    String name = advertisedDevice->getName().c_str();
+    int rssi = advertisedDevice->getRSSI();
 
         String entry;
         if (name.length() > 0) {
@@ -24,8 +20,8 @@ class MyAdvertisedDeviceCallbacks: public BLEAdvertisedDeviceCallbacks {
             entry = addr + " RSSI:" + String(rssi);
         }
 
-        if (advertisedDevice.haveManufacturerData()) {
-            std::string mfg = advertisedDevice.getManufacturerData();
+        if (advertisedDevice->haveManufacturerData()
+            std::string mfg = advertisedDevice->getManufacturerData()
             entry += " MFG:";
             for (size_t i = 0; i < mfg.length(); i++) {
                 char buf[4];
